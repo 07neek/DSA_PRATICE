@@ -1,19 +1,16 @@
-class Solution(object):
-    def maxArea(self, height):
-        """
-        :type height: List[int]
-        :rtype: int
-        """
-        max_a = 0
+class Solution:
+    def maxArea(self, height: list[int]) -> int:
         left = 0
         right = len(height) - 1
+        max_water = 0
 
         while left < right:
-            max_a = max(max_a, (right - left) * min(height[left], height[right]))
+            width = right - left 
+            h = min(height[left], height[right])
+            max_water = max(max_water, width * h)
+
             if height[left] < height[right]:
                 left += 1
             else:
                 right -= 1
-
-        return max_a
-        
+        return max_water
